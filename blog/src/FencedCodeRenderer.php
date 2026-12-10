@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Blog;
 
 use Blog\Highlight\Languages\CSharp\CSharpLanguage;
+use Blog\Highlight\Languages\Java\JavaLanguage;
 use Blog\Highlight\Languages\Kotlin\KotlinLanguage;
 use Blog\Highlight\Languages\TypeScript\TypeScriptLanguage;
 use InvalidArgumentException;
@@ -31,7 +32,8 @@ final class FencedCodeRenderer implements NodeRendererInterface {
         $this->highlighter = (new Highlighter(new CssTheme()))
             ->addLanguage(new CSharpLanguage())
             ->addLanguage(new TypeScriptLanguage())
-            ->addLanguage(new KotlinLanguage());
+            ->addLanguage(new KotlinLanguage())
+            ->addLanguage(new JavaLanguage());
     }
 
     public function render(Node $node, ChildNodeRendererInterface $childRenderer): HtmlElement {
